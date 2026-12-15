@@ -21,11 +21,18 @@ ENTRY = (
 )
 
 
-def main() -> None:
-    output_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
+ENTRY_FILENAME = "entry.txt"
+
+
+def write_entry(output_dir: str) -> None:
+    """Persist the entry text where the platform expects to read it."""
     os.makedirs(output_dir, exist_ok=True)
-    with open(os.path.join(output_dir, "entry.txt"), "w", encoding="utf-8") as f:
+    with open(os.path.join(output_dir, ENTRY_FILENAME), "w", encoding="utf-8") as f:
         f.write(ENTRY)
+
+
+def main() -> None:
+    write_entry(os.environ.get("MAKEFUN_OUTPUT_DIR", "/output"))
     print(ENTRY)
 
 
